@@ -5,7 +5,7 @@
 // Este archivo vive separado de index.html a propósito: es el objetivo del
 // Action, de modo que el patching de datos nunca toca la lógica del SPA.
 // Script clásico (no módulo) para que el fallback también funcione por file://.
-const DATA_PARSED_AT = '2026-12-01T00:56:25.244Z';
+const DATA_PARSED_AT = '2026-12-02T01:06:57.131Z';
 
 const FALLBACK_MODELS = [
     { name: 'gemini-4-neon', family: 'Gemini 4 models', isPreview: false, releaseDate: 'November 18, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
@@ -32,11 +32,11 @@ const FALLBACK_MODELS = [
     { name: 'gemini-2.5-pro-preview-03-25', family: 'Gemini 2.5 Pro models', isPreview: true, releaseDate: 'March 3, 2025', shutdownDate: 'December 2, 2025', replacement: 'gemini-3.8-flash' },
     { name: 'gemini-2.5-pro-preview-05-06', family: 'Gemini 2.5 Pro models', isPreview: true, releaseDate: 'May 6, 2025', shutdownDate: 'December 2, 2025', replacement: 'gemini-3.8-flash' },
     { name: 'gemini-2.5-pro-preview-06-05', family: 'Gemini 2.5 Pro models', isPreview: true, releaseDate: 'June 5, 2025', shutdownDate: 'December 2, 2025', replacement: 'gemini-3.8-flash' },
-    { name: 'gemini-2.5-flash', family: 'Gemini 2.5 Flash models', isPreview: false, releaseDate: 'June 17, 2025', shutdownDate: 'December 1, 2026', replacement: 'gemini-3.5-flash-lite' },
     { name: 'gemini-2.5-flash-lite', family: 'Gemini 2.5 Flash models', isPreview: false, releaseDate: 'July 22, 2025', shutdownDate: 'No shutdown date announced', replacement: '' },
+    { name: 'gemini-2.5-flash', family: 'Gemini 2.5 Flash models', isPreview: false, releaseDate: 'June 17, 2025', shutdownDate: 'December 1, 2026', replacement: 'gemini-3.5-flash-lite' },
     { name: 'gemini-2.5-flash-lite-preview-09-2025', family: 'Gemini 2.5 Flash models', isPreview: true, releaseDate: 'September 25, 2025', shutdownDate: 'March 31, 2026', replacement: 'gemini-3.1-flash-lite' },
     { name: 'gemini-2.5-flash-preview-05-20', family: 'Gemini 2.5 Flash models', isPreview: true, releaseDate: 'May 20, 2025', shutdownDate: 'November 18, 2025', replacement: 'gemini-3.6-flash' },
-    { name: 'gemini-2.5-flash-preview-09-2025', family: 'Gemini 2.5 Flash models', isPreview: true, releaseDate: 'September 25, 2025', shutdownDate: 'February 17, 2026', replacement: 'gemini-3.6-flash' },
+    { name: 'gemini-2.5-flash-preview-09-2025', family: 'Gemini 2.5 Flash models', isPreview: true, releaseDate: 'September 25, 2025', shutdownDate: 'February 17, 2026', replacement: 'gemini-3.5-flash-lite' },
     { name: 'gemini-2.0-flash', family: 'Gemini 2.0 models', isPreview: false, releaseDate: 'February 5, 2025', shutdownDate: 'June 1, 2026', replacement: 'gemini-3.6-flash' },
     { name: 'gemini-2.0-flash-001', family: 'Gemini 2.0 models', isPreview: false, releaseDate: 'February 5, 2025', shutdownDate: 'June 1, 2026', replacement: 'gemini-3.6-flash' },
     { name: 'gemini-2.0-flash-lite', family: 'Gemini 2.0 models', isPreview: false, releaseDate: 'February 25, 2025', shutdownDate: 'June 1, 2026', replacement: 'gemini-3.1-flash-lite' },
