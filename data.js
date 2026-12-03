@@ -5,17 +5,19 @@
 // Este archivo vive separado de index.html a propósito: es el objetivo del
 // Action, de modo que el patching de datos nunca toca la lógica del SPA.
 // Script clásico (no módulo) para que el fallback también funcione por file://.
-const DATA_PARSED_AT = '2026-12-02T01:06:57.131Z';
+const DATA_PARSED_AT = '2026-12-03T06:09:29.048Z';
 
 const FALLBACK_MODELS = [
+    { name: 'gemini-4-live', family: 'Gemini 4 models', isPreview: false, releaseDate: 'December 2, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
+    { name: 'gemini-4-live-translate', family: 'Gemini 4 models', isPreview: false, releaseDate: 'December 2, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
     { name: 'gemini-4-neon', family: 'Gemini 4 models', isPreview: false, releaseDate: 'November 18, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
     { name: 'gemini-4-hydrogen', family: 'Gemini 4 models', isPreview: false, releaseDate: 'November 12, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
     { name: 'gemini-4-carbon', family: 'Gemini 4 models', isPreview: false, releaseDate: 'November 10, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
-    { name: 'gemini-4-argon', family: 'Gemini 4 models', isPreview: false, releaseDate: 'October 13, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
+    { name: 'gemini-4-argon', family: 'Gemini 4 models', isPreview: false, releaseDate: 'October 13, 2026', shutdownDate: 'December 15, 2026', replacement: 'gemini-4-carbon' },
     { name: 'gemini-3.8-flash-tts', family: 'Gemini 3 models', isPreview: false, releaseDate: 'September 22, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
     { name: 'gemini-3.8-flash-lite-tts', family: 'Gemini 3 models', isPreview: false, releaseDate: 'September 22, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
-    { name: 'gemini-3.8-live', family: 'Gemini 3 models', isPreview: false, releaseDate: 'September 15, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
-    { name: 'gemini-3.8-live-extended-thinking', family: 'Gemini 3 models', isPreview: false, releaseDate: 'September 15, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
+    { name: 'gemini-3.8-live', family: 'Gemini 3 models', isPreview: false, releaseDate: 'September 15, 2026', shutdownDate: 'No shutdown date announced', replacement: 'gemini-4-live' },
+    { name: 'gemini-3.8-live-extended-thinking', family: 'Gemini 3 models', isPreview: false, releaseDate: 'September 15, 2026', shutdownDate: 'No shutdown date announced', replacement: 'gemini-4-live' },
     { name: 'gemini-3.8-flash', family: 'Gemini 3 models', isPreview: false, releaseDate: 'September 2, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
     { name: 'gemini-3.7-flash', family: 'Gemini 3 models', isPreview: false, releaseDate: 'August 13, 2026', shutdownDate: 'N/A', replacement: 'gemini-3.8-flash' },
     { name: 'gemini-3.6-flash', family: 'Gemini 3 models', isPreview: false, releaseDate: 'July 21, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
@@ -43,14 +45,16 @@ const FALLBACK_MODELS = [
     { name: 'gemini-2.0-flash-lite-001', family: 'Gemini 2.0 models', isPreview: false, releaseDate: 'February 25, 2025', shutdownDate: 'June 1, 2026', replacement: 'gemini-3.1-flash-lite' },
     { name: 'gemini-2.0-flash-lite-preview', family: 'Gemini 2.0 models', isPreview: true, releaseDate: 'February 5, 2025', shutdownDate: 'December 9, 2025', replacement: 'gemini-3.1-flash-lite' },
     { name: 'gemini-2.0-flash-lite-preview-02-05', family: 'Gemini 2.0 models', isPreview: true, releaseDate: 'February 5, 2025', shutdownDate: 'December 9, 2025', replacement: 'gemini-3.1-flash-lite' },
-    { name: 'gemini-3.8-live', family: 'Live API models', isPreview: false, releaseDate: 'September 15, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
-    { name: 'gemini-3.8-live-extended-thinking', family: 'Live API models', isPreview: false, releaseDate: 'September 15, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
+    { name: 'gemini-4-live', family: 'Live API models', isPreview: false, releaseDate: 'December 2, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
+    { name: 'gemini-4-live-translate', family: 'Live API models', isPreview: false, releaseDate: 'December 2, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
+    { name: 'gemini-3.8-live', family: 'Live API models', isPreview: false, releaseDate: 'September 15, 2026', shutdownDate: 'No shutdown date announced', replacement: 'gemini-4-live' },
+    { name: 'gemini-3.8-live-extended-thinking', family: 'Live API models', isPreview: false, releaseDate: 'September 15, 2026', shutdownDate: 'No shutdown date announced', replacement: 'gemini-4-live' },
     { name: 'gemini-3.5-transcribe-live', family: 'Live API models', isPreview: false, releaseDate: 'August 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
-    { name: 'gemini-3.5-live-translate-preview', family: 'Live API models', isPreview: true, releaseDate: 'June 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
-    { name: 'gemini-3.1-flash-live-preview', family: 'Live API models', isPreview: true, releaseDate: 'March 11, 2026', shutdownDate: 'No shutdown date announced', replacement: 'gemini-3.8-live' },
-    { name: 'gemini-2.5-flash-native-audio-preview-12-2025', family: 'Live API models', isPreview: true, releaseDate: 'December 12, 2025', shutdownDate: 'March 31, 2027', replacement: 'gemini-3.8-live' },
-    { name: 'gemini-live-2.5-flash-preview', family: 'Live API models', isPreview: true, releaseDate: 'June 17, 2025', shutdownDate: 'December 9, 2025', replacement: 'gemini-3.8-live' },
-    { name: 'gemini-2.0-flash-live-001', family: 'Live API models', isPreview: false, releaseDate: 'April 9, 2025', shutdownDate: 'December 9, 2025', replacement: 'gemini-3.8-live' },
+    { name: 'gemini-3.5-live-translate-preview', family: 'Live API models', isPreview: true, releaseDate: 'June 2026', shutdownDate: 'No shutdown date announced', replacement: 'gemini-4-live-translate' },
+    { name: 'gemini-3.1-flash-live-preview', family: 'Live API models', isPreview: true, releaseDate: 'March 11, 2026', shutdownDate: 'No shutdown date announced', replacement: 'gemini-4-live' },
+    { name: 'gemini-2.5-flash-native-audio-preview-12-2025', family: 'Live API models', isPreview: true, releaseDate: 'December 12, 2025', shutdownDate: 'March 31, 2027', replacement: 'gemini-4-live' },
+    { name: 'gemini-live-2.5-flash-preview', family: 'Live API models', isPreview: true, releaseDate: 'June 17, 2025', shutdownDate: 'December 9, 2025', replacement: 'gemini-4-live' },
+    { name: 'gemini-2.0-flash-live-001', family: 'Live API models', isPreview: false, releaseDate: 'April 9, 2025', shutdownDate: 'December 9, 2025', replacement: 'gemini-4-live' },
     { name: 'gemini-3.5-transcribe', family: 'Audio models', isPreview: false, releaseDate: 'August 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
     { name: 'gemini-2.5-flash-preview-tts', family: 'Audio models', isPreview: true, releaseDate: 'May 20, 2025', shutdownDate: 'December 18, 2026', replacement: 'gemini-3.8-flash-tts or gemini-3.8-flash-lite-tts' },
     { name: 'gemini-2.5-pro-preview-tts', family: 'Audio models', isPreview: true, releaseDate: 'May 20, 2025', shutdownDate: 'December 18, 2026', replacement: 'gemini-3.8-flash-tts or gemini-3.8-flash-lite-tts' },
