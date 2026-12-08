@@ -5,7 +5,7 @@
 // Este archivo vive separado de index.html a propósito: es el objetivo del
 // Action, de modo que el patching de datos nunca toca la lógica del SPA.
 // Script clásico (no módulo) para que el fallback también funcione por file://.
-const DATA_PARSED_AT = '2026-12-08T01:11:50.457Z';
+const DATA_PARSED_AT = '2026-12-08T17:37:07.853Z';
 
 const FALLBACK_MODELS = [
     { name: 'gemini-4-live', family: 'Gemini 4 models', isPreview: false, releaseDate: 'December 2, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
@@ -66,21 +66,22 @@ const FALLBACK_MODELS = [
     { name: 'embedding-gecko-001', family: 'Embedding models', isPreview: false, releaseDate: '', shutdownDate: 'October 30, 2025', replacement: 'gemini-embedding-2' },
     { name: 'gemini-embedding-exp', family: 'Embedding models', isPreview: false, releaseDate: '', shutdownDate: 'October 30, 2025', replacement: 'gemini-embedding-2' },
     { name: 'gemini-embedding-exp-03-07', family: 'Embedding models', isPreview: false, releaseDate: '', shutdownDate: 'October 30, 2025', replacement: 'gemini-embedding-2' },
+    { name: 'gemini-nano-banana-3', family: 'Nano Banana models', isPreview: false, releaseDate: 'December 8, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
     { name: 'gemini-nano-banana-2.1', family: 'Nano Banana models', isPreview: false, releaseDate: 'October 6, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
     { name: 'gemini-3.1-flash-lite-image', family: 'Nano Banana models', isPreview: false, releaseDate: 'June 30, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
-    { name: 'gemini-3.1-flash-image', family: 'Nano Banana models', isPreview: false, releaseDate: 'May 28, 2026', shutdownDate: 'No shutdown date announced', replacement: 'gemini-nano-banana-2.1' },
+    { name: 'gemini-3.1-flash-image', family: 'Nano Banana models', isPreview: false, releaseDate: 'May 28, 2026', shutdownDate: 'No shutdown date announced', replacement: 'gemini-nano-banana-3' },
     { name: 'gemini-3-pro-image', family: 'Nano Banana models', isPreview: false, releaseDate: 'May 28, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
     { name: 'gemini-2.5-flash-image', family: 'Nano Banana models', isPreview: false, releaseDate: 'October 2, 2025', shutdownDate: 'March 15, 2027', replacement: 'gemini-3.1-flash-lite-image' },
-    { name: 'gemini-3.1-flash-image-preview', family: 'Nano Banana models', isPreview: true, releaseDate: 'February 26, 2026', shutdownDate: 'June 25, 2026', replacement: 'gemini-nano-banana-2.1' },
+    { name: 'gemini-3.1-flash-image-preview', family: 'Nano Banana models', isPreview: true, releaseDate: 'February 26, 2026', shutdownDate: 'June 25, 2026', replacement: 'gemini-nano-banana-3' },
     { name: 'gemini-3-pro-image-preview', family: 'Nano Banana models', isPreview: true, releaseDate: 'November 20, 2025', shutdownDate: 'June 25, 2026', replacement: 'gemini-3-pro-image' },
-    { name: 'gemini-2.5-flash-image-preview', family: 'Nano Banana models', isPreview: true, releaseDate: 'May 7, 2025', shutdownDate: 'January 15, 2026', replacement: 'gemini-nano-banana-2.1' },
-    { name: 'gemini-2.0-flash-preview-image-generation', family: 'Nano Banana models', isPreview: true, releaseDate: 'May 7, 2025', shutdownDate: 'November 14, 2025', replacement: 'gemini-nano-banana-2.1' },
-    { name: 'imagen-4.0-generate-001', family: 'Imagen models', isPreview: false, releaseDate: 'June 24, 2025', shutdownDate: 'August 17, 2026', replacement: 'gemini-nano-banana-2.1' },
-    { name: 'imagen-4.0-ultra-generate-001', family: 'Imagen models', isPreview: false, releaseDate: 'June 24, 2025', shutdownDate: 'August 17, 2026', replacement: 'gemini-nano-banana-2.1' },
-    { name: 'imagen-4.0-fast-generate-001', family: 'Imagen models', isPreview: false, releaseDate: 'June 24, 2025', shutdownDate: 'August 17, 2026', replacement: 'gemini-nano-banana-2.1' },
-    { name: 'imagen-4.0-generate-preview-06-06', family: 'Imagen models', isPreview: true, releaseDate: 'June 24, 2025', shutdownDate: 'February 17, 2026', replacement: 'gemini-nano-banana-2.1' },
-    { name: 'imagen-4.0-ultra-generate-preview-06-06', family: 'Imagen models', isPreview: true, releaseDate: 'June 24, 2025', shutdownDate: 'February 17, 2026', replacement: 'gemini-nano-banana-2.1' },
-    { name: 'imagen-3.0-generate-002', family: 'Imagen models', isPreview: false, releaseDate: 'February 6, 2025', shutdownDate: 'November 10, 2025', replacement: 'gemini-nano-banana-2.1' },
+    { name: 'gemini-2.5-flash-image-preview', family: 'Nano Banana models', isPreview: true, releaseDate: 'May 7, 2025', shutdownDate: 'January 15, 2026', replacement: 'gemini-nano-banana-3' },
+    { name: 'gemini-2.0-flash-preview-image-generation', family: 'Nano Banana models', isPreview: true, releaseDate: 'May 7, 2025', shutdownDate: 'November 14, 2025', replacement: 'gemini-nano-banana-3' },
+    { name: 'imagen-4.0-generate-001', family: 'Imagen models', isPreview: false, releaseDate: 'June 24, 2025', shutdownDate: 'August 17, 2026', replacement: 'gemini-nano-banana-3' },
+    { name: 'imagen-4.0-ultra-generate-001', family: 'Imagen models', isPreview: false, releaseDate: 'June 24, 2025', shutdownDate: 'August 17, 2026', replacement: 'gemini-nano-banana-3' },
+    { name: 'imagen-4.0-fast-generate-001', family: 'Imagen models', isPreview: false, releaseDate: 'June 24, 2025', shutdownDate: 'August 17, 2026', replacement: 'gemini-nano-banana-3' },
+    { name: 'imagen-4.0-generate-preview-06-06', family: 'Imagen models', isPreview: true, releaseDate: 'June 24, 2025', shutdownDate: 'February 17, 2026', replacement: 'gemini-nano-banana-3' },
+    { name: 'imagen-4.0-ultra-generate-preview-06-06', family: 'Imagen models', isPreview: true, releaseDate: 'June 24, 2025', shutdownDate: 'February 17, 2026', replacement: 'gemini-nano-banana-3' },
+    { name: 'imagen-3.0-generate-002', family: 'Imagen models', isPreview: false, releaseDate: 'February 6, 2025', shutdownDate: 'November 10, 2025', replacement: 'gemini-nano-banana-3' },
     { name: 'veo-3.1-lite-generate-preview', family: 'Veo models', isPreview: true, releaseDate: 'March 31, 2026', shutdownDate: 'October 22, 2026', replacement: 'gemini-omni-1.2-flash' },
     { name: 'veo-3.1-generate-preview', family: 'Veo models', isPreview: true, releaseDate: 'October 15, 2025', shutdownDate: 'October 22, 2026', replacement: 'gemini-omni-1.2-flash' },
     { name: 'veo-3.1-fast-generate-preview', family: 'Veo models', isPreview: true, releaseDate: 'October 15, 2025', shutdownDate: 'October 22, 2026', replacement: 'gemini-omni-1.2-flash' },
