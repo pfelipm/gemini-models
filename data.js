@@ -5,7 +5,7 @@
 // Este archivo vive separado de index.html a propósito: es el objetivo del
 // Action, de modo que el patching de datos nunca toca la lógica del SPA.
 // Script clásico (no módulo) para que el fallback también funcione por file://.
-const DATA_PARSED_AT = '2026-12-08T17:37:07.853Z';
+const DATA_PARSED_AT = '2026-12-09T03:10:37.987Z';
 
 const FALLBACK_MODELS = [
     { name: 'gemini-4-live', family: 'Gemini 4 models', isPreview: false, releaseDate: 'December 2, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
@@ -97,7 +97,7 @@ const FALLBACK_MODELS = [
     { name: 'lyria-3.5', family: 'Lyria models', isPreview: false, releaseDate: 'September 3, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
     { name: 'lyria-3-clip-preview', family: 'Lyria models', isPreview: true, releaseDate: 'March 25, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
     { name: 'lyria-3-pro-preview', family: 'Lyria models', isPreview: true, releaseDate: 'March 25, 2026', shutdownDate: 'No shutdown date announced', replacement: 'lyria-3.5' },
-    { name: 'lyria-realtime-exp', family: 'Lyria models', isPreview: true, releaseDate: 'May 20, 2025', shutdownDate: 'No shutdown date announced', replacement: '' },
+    { name: 'lyria-realtime-exp', family: 'Lyria models', isPreview: true, releaseDate: 'May 20, 2025', shutdownDate: 'December 15, 2026', replacement: 'None' },
     { name: 'gemini-robotics-er-2-preview', family: 'Robotics models', isPreview: true, releaseDate: 'July 30, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
     { name: 'gemini-robotics-er-2-streaming-preview', family: 'Robotics models', isPreview: true, releaseDate: 'July 30, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
     { name: 'gemini-robotics-er-1.6-preview', family: 'Robotics models', isPreview: true, releaseDate: 'April 14, 2026', shutdownDate: 'August 31, 2026', replacement: 'gemini-robotics-er-2-preview' },
