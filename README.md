@@ -242,6 +242,15 @@ python3 -m http.server 8000
 
 ---
 
+## Registro del proyecto
+
+Las incidencias y el trabajo relevante del dashboard están documentados en
+[`docs/registro/`](docs/registro/): la evolución del parser a través de las
+tres generaciones de formato de la fuente (nov y dic 2026), el refactor de
+`data.js` y los invariantes verificados en producción.
+
+---
+
 ## Limitaciones
 
 - **CORS**: El fetch directo a `ai.google.dev` será bloqueado por la política de same-origin cuando se abre como `file://`. En GitHub Pages el origin es válido, pero Google podría no enviar CORS headers. El Cloudflare Worker propio resuelve este problema.
