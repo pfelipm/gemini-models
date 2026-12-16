@@ -13,6 +13,7 @@ sesión o reconstrucción desde el historial git).
 
 ## Invariantes que el registro ha verificado en producción
 
-- **Total = Active + Deprecated** (desde 2026-10-11): 84 = 29+55 (nov) · 99 = 43+56 (dic)
+- **Total = Active + Deprecated** (desde 2026-10-11): 76 = 29+47 (oct) · 84 = 29+55 (nov) · 99 = 43+56 (dic)
 - **Abort-on-zero del Action**: dos migraciones de formato (nov, dic) y 0 commits de datos corruptos
 - **Degradación honesta**: el peor caso observado ha sido siempre "datos con retraso" (pill "Cached"), nunca una página rota
+- **Patrón recurrente de git**: en las sesiones de trabajo (oct y nov), el push inicial chocó con heartbeats del Action que llegaron entremedias — rebase limpio y verificación post-rebase; conviene esperar ese choque cuando se trabaja sobre archivos que el bot también commitea
