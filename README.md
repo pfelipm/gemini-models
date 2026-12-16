@@ -79,26 +79,34 @@ Workflow automatizado que mantiene el fallback data actualizado:
 
 La página de deprecaciones migró de `ai.google.dev` (HTML estático) a **Google AI Studio** (app Angular). La URL clásica redirige y sirve un shell HTML cuyo markdown fuente va embebido en `<noscript><pre>`; además existe un endpoint markdown canónico, `aistudio.google.com/docs/deprecations.md`, anunciado en `llms.txt`. `parseHTML` acepta ambas respuestas: extrae el markdown (decodificando entidades HTML si viene del shell) y lo parsea. El parser legacy del formato HTML antiguo se conserva como último recurso.
 
+La fuente ya cambió de formato dos veces y el parser soporta las tres generaciones:
+
+| Generación | Tablas en el markdown | Vigencia |
+|----------|-----------------|------------------|
+| Original | HTML estático: `<h2>` + `<table>` (parser legacy) | hasta nov 2026 |
+| Nov 2026 | bloques `{% table %}` con filas de bullets (`* celda`) separadas por `---` | nov–dic 2026 |
+| **Dic 2026 (actual)** | tablas HTML estándar embebidas en el markdown (`<table><thead><tr><th>…<td>`) | actual |
+
 | Elemento markdown | Identificado por | Campos extraídos |
 |----------|-----------------|------------------|
-| **Encabezados de familia** | `## Familia models` (texto antes del tag `{% id=... %}`) | `family` |
+| **Encabezados de familia** | `## Familia models` (texto antes del tag `{#anchor}` o `{% id=... %}`) | `family` |
 | **Subsecciones** | `### Preview models` / `### Deprecated models` | contexto `isPreview` para las tablas de esa subsección |
-| **Tablas** | bloques `{% table %}` … `{% /table %}`: filas de bullets (`* celda`) separadas por `---` | `name`, `releaseDate`, `shutdownDate`, `replacement` |
+| **Tablas** | según generación, ver tabla anterior | `name`, `releaseDate`, `shutdownDate`, `replacement` |
 
 Reglas del parser:
 - La primera fila de cada tabla es el header: se exige "Model" como primera celda, lo que excluye las tablas de agentes (header "Agent") y cualquier otra que no sea una lista de modelos
-- El `replacement` puede traer prosa entre paréntesis ("`gemini-3.8-flash` (`gemini-2.5-pro` is no longer available…)"): se recorta en el primer paréntesis
-- La validación de modelos (`isValidModelName`) sigue igual: al menos un guión (estructura `familia-version-nombre`), p. ej. `gemini-3.8-flash`, `gemini-2.5-pro-preview-06-05`, `text-embedding-004`
-- El Action prefiere el endpoint `.md` (markdown limpio); el navegador parsea el híbrido que devuelve el worker tras la redirección — ambos caminos producen el mismo dataset
+- El `replacement` puede traer prosa entre paréntesis ("`gemini-4-carbon` (`gemini-4-argon` is no longer available…)"): se recorta en el primer paréntesis
+- La validación de modelos (`isValidModelName`) sigue igual: al menos un guión (estructura `familia-version-nombre`), p. ej. `gemini-4-neon`, `gemini-2.5-pro-preview-06-05`, `text-embedding-004`
+- El Action y el navegador comparten cadena de parseo: el `.md` canónico es la vía preferida en ambos (el navegador lo consume vía worker, en la allowlist desde nov 2026), y el híbrido de la URL clásica queda como respaldo — ambos caminos producen el mismo dataset
 
 ### Datos de respaldo
 
 `data.js` exporta el global `FALLBACK_MODELS` (array de modelos), actualizado automáticamente por el GitHub Action cada 6 horas. Se usa como fuente principal al cargar la página y como respaldo cuando todas las peticiones de red fallan. Es navegable inmediatamente al abrir la página.
 
 Familias (al momento de escribir esto):
-- Gemini 3 models, Gemini 2.5 Pro models, Gemini 2.5 Flash models, Gemini 2.0 models
+- Gemini 4 models, Gemini 3 models, Gemini 2.5 Pro models, Gemini 2.5 Flash models, Gemini 2.0 models
 - Live API models, Audio models, Embedding models, Nano Banana models, Imagen models
-- Veo models, Gemini Omni Flash models, Lyria models, Robotics models
+- Veo models, Gemini Omni Flash models, Genie models, Lyria models, Robotics models, Gemini Decision models
 
 La fuente también lista "Managed agents" (agentes, no modelos): el parser los excluye exigiendo "Model" como header de tabla.
 

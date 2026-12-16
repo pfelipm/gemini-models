@@ -5,7 +5,7 @@
 // Este archivo vive separado de index.html a propósito: es el objetivo del
 // Action, de modo que el patching de datos nunca toca la lógica del SPA.
 // Script clásico (no módulo) para que el fallback también funcione por file://.
-const DATA_PARSED_AT = '2026-12-15T00:25:03.024Z';
+const DATA_PARSED_AT = '2026-12-16T07:20:45.834Z';
 
 const FALLBACK_MODELS = [
     { name: 'gemini-4-live', family: 'Gemini 4 models', isPreview: false, releaseDate: 'December 2, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
@@ -96,13 +96,15 @@ const FALLBACK_MODELS = [
     { name: 'gemini-omni-1.1-flash', family: 'Gemini Omni Flash models', isPreview: false, releaseDate: 'August 27, 2026', shutdownDate: 'December 10, 2026', replacement: 'gemini-omni-1.2-flash' },
     { name: 'gemini-omni-flash-preview', family: 'Gemini Omni Flash models', isPreview: true, releaseDate: 'June 30, 2026', shutdownDate: 'October 22, 2026', replacement: 'gemini-omni-1.2-flash' },
     { name: 'genie-4', family: 'Genie models', isPreview: false, releaseDate: 'November 19, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
+    { name: 'lyria-4', family: 'Lyria models', isPreview: false, releaseDate: 'December 15, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
     { name: 'lyria-3.5', family: 'Lyria models', isPreview: false, releaseDate: 'September 3, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
     { name: 'lyria-3-clip-preview', family: 'Lyria models', isPreview: true, releaseDate: 'March 25, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
     { name: 'lyria-3-pro-preview', family: 'Lyria models', isPreview: true, releaseDate: 'March 25, 2026', shutdownDate: 'No shutdown date announced', replacement: 'lyria-3.5' },
-    { name: 'lyria-realtime-exp', family: 'Lyria models', isPreview: true, releaseDate: 'May 20, 2025', shutdownDate: 'December 15, 2026', replacement: 'None' },
+    { name: 'lyria-realtime-exp', family: 'Lyria models', isPreview: false, releaseDate: 'May 20, 2025', shutdownDate: 'December 15, 2026', replacement: 'None' },
     { name: 'gemini-robotics-er-2-preview', family: 'Robotics models', isPreview: true, releaseDate: 'July 30, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
     { name: 'gemini-robotics-er-2-streaming-preview', family: 'Robotics models', isPreview: true, releaseDate: 'July 30, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
     { name: 'gemini-robotics-er-1.6-preview', family: 'Robotics models', isPreview: true, releaseDate: 'April 14, 2026', shutdownDate: 'August 31, 2026', replacement: 'gemini-robotics-er-2-preview' },
     { name: 'gemini-robotics-er-1.5-preview', family: 'Robotics models', isPreview: true, releaseDate: 'September 25, 2025', shutdownDate: 'April 30, 2026', replacement: 'gemini-robotics-er-2-preview' },
+    { name: 'gemini-decision-2', family: 'Gemini Decision models', isPreview: false, releaseDate: 'December 15, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
     { name: 'gemini-decision-1', family: 'Gemini Decision models', isPreview: false, releaseDate: 'November 11, 2026', shutdownDate: 'No shutdown date announced', replacement: '' }
 ];

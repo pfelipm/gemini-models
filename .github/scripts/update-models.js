@@ -4,8 +4,13 @@
 // Además existe un endpoint markdown canónico, anunciado en llms.txt:
 // https://aistudio.google.com/docs/deprecations.md
 //
+// Nov 2026: ese markdown usaba tablas propietarias {% table %}.
+// Dic 2026: ahora embebe tablas HTML estándar (<table><thead>…) y los
+// headings usan {#anchor} en vez de {% id= %}.
+//
 // Estrategia: fetch al .md canónico → fallback a la URL clásica → parseo
-// markdown ({% table %}) → fallback al parser legacy de HTML → abort si 0.
+// markdown (tablas <table> y {% table %}) → fallback al parser legacy de
+// HTML → abort si 0.
 
 const SOURCE_MD_URL = 'https://aistudio.google.com/docs/deprecations.md';
 const SOURCE_URL = 'https://ai.google.dev/gemini-api/docs/deprecations';
@@ -27,7 +32,10 @@ async function fetchText(url) {
 async function fetchSource() {
   try {
     const md = await fetchText(SOURCE_MD_URL);
-    if (md.includes('{% table %}')) return md;
+    // La fuente ya usó tres formatos: {% table %} (nov 2026) y tablas HTML
+    // embebidas <table> (dic 2026). Cualquiera de los dos vale como señal
+    // de que el endpoint .md sigue vivo.
+    if (md.includes('{% table %}') || md.includes('<table')) return md;
     console.warn('Markdown endpoint responded without tables, falling back to classic URL');
   } catch (err) {
     console.warn(`Markdown endpoint failed (${err.message}), falling back to classic URL`);
@@ -115,9 +123,59 @@ function parseTableBlock(block, family, previewCtx) {
   return models;
 }
 
+// Tercer formato (dic 2026): el markdown embebe tablas HTML estándar
+// (<table><thead><tr><th>…<td>). Las celdas pueden traer backticks, links
+// markdown y saltos de línea internos. Igual que en los otros formatos, la
+// primera celda del header decide si es una tabla de modelos ("Model") o de
+// otra cosa ("Agent" → excluida).
+function parseHTMLTableBlock(blockHtml, family, previewCtx) {
+  const models = [];
+  const rows = [];
+
+  const rowRegex = /<tr[^>]*>([\s\S]*?)<\/tr>/g;
+  let rowMatch;
+  while ((rowMatch = rowRegex.exec(blockHtml)) !== null) {
+    const cellRegex = /<(th|td)[^>]*>([\s\S]*?)<\/\1>/gi;
+    const cells = [];
+    let cellMatch;
+    while ((cellMatch = cellRegex.exec(rowMatch[1])) !== null) {
+      cells.push(cleanCell(cellMatch[2].replace(/\s+/g, ' ')));
+    }
+    if (cells.length) rows.push(cells);
+  }
+  if (rows.length < 2) return models;
+
+  const header = rows[0];
+  if ((header[0] || '').toLowerCase() !== 'model') return models;
+
+  for (const cells of rows.slice(1)) {
+    if (cells.length < 3) continue;
+
+    const modelName = cells[0] || '';
+    if (!modelName || modelName.includes('|') || !isValidModelName(modelName)) continue;
+
+    // El replacement puede traer prosa entre paréntesis: quedarnos con el nombre
+    let replacement = (cells[3] || '').trim();
+    const paren = replacement.indexOf('(');
+    if (paren > 0) replacement = replacement.slice(0, paren).trim();
+
+    models.push({
+      name: modelName,
+      family,
+      isPreview: previewCtx || modelName.toLowerCase().includes('preview'),
+      releaseDate: cells[1] || '',
+      shutdownDate: cells[2] || '',
+      replacement,
+    });
+  }
+
+  return models;
+}
+
 // "## Familia models" fija la familia; "### Preview models" marca contexto
 // preview hasta el siguiente heading (las tablas de esa subsección heredan
 // isPreview); el resto de subsecciones ("Deprecated models", etc.) no.
+// Cuerpo de tabla: {% table %} (formato nov 2026) o <table> HTML (dic 2026).
 function parseMarkdown(md) {
   const models = [];
   const lines = md.split('\n');
@@ -152,6 +210,18 @@ function parseMarkdown(md) {
       }
       i++; // consumir {% /table %}
       models.push(...parseTableBlock(block, family, previewCtx));
+      continue;
+    }
+
+    if (/<table[^>]*>/i.test(line)) {
+      const block = [];
+      i++;
+      while (i < lines.length && !/<\/table>/i.test(lines[i])) {
+        block.push(lines[i]);
+        i++;
+      }
+      i++; // consumir </table>
+      models.push(...parseHTMLTableBlock(block.join('\n'), family, previewCtx));
       continue;
     }
 

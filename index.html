@@ -183,11 +183,15 @@
     (function() {
         let dataParsedAt = DATA_PARSED_AT;
         const WORKER_URL = 'https://docs-cors-proxy.pfelipm.workers.dev';
-        const FETCH_TARGETS = [
-            { name: 'worker', url: WORKER_URL + '?url=' },
-            { name: 'direct', url: '', direct: true },
-        ];
         const SOURCE_URL = 'https://ai.google.dev/gemini-api/docs/deprecations';
+        const SOURCE_MD_URL = 'https://aistudio.google.com/docs/deprecations.md';
+        // Vía preferida: el .md canónico por el worker (más estable que el shell
+        // híbrido de la URL clásica). Luego el híbrido, luego el directo.
+        const FETCH_TARGETS = [
+            { name: 'md-worker', url: WORKER_URL + '?url=', source: SOURCE_MD_URL },
+            { name: 'worker', url: WORKER_URL + '?url=', source: SOURCE_URL },
+            { name: 'direct', url: '', source: SOURCE_URL, direct: true },
+        ];
         const REFRESH_INTERVAL = 60000;
         const FETCH_TIMEOUT = 15000;
 
@@ -321,8 +325,57 @@
             return models;
         }
 
+        // Tercer formato (dic 2026): el markdown embebe tablas HTML estándar
+        // (<table><thead><tr><th>…<td>). Celdas con backticks, links y saltos
+        // internos. Exigir "Model" como primera celda excluye las tablas de
+        // agentes (header "Agent") igual que en los formatos anteriores.
+        function parseHTMLTableBlock(blockHtml, family, previewCtx) {
+            const models = [];
+            const rows = [];
+
+            const rowRegex = /<tr[^>]*>([\s\S]*?)<\/tr>/g;
+            let rowMatch;
+            while ((rowMatch = rowRegex.exec(blockHtml)) !== null) {
+                const cellRegex = /<(th|td)[^>]*>([\s\S]*?)<\/\1>/gi;
+                const cells = [];
+                let cellMatch;
+                while ((cellMatch = cellRegex.exec(rowMatch[1])) !== null) {
+                    cells.push(cleanCellText(cellMatch[2].replace(/\s+/g, ' ')));
+                }
+                if (cells.length) rows.push(cells);
+            }
+            if (rows.length < 2) return models;
+
+            const header = rows[0];
+            if ((header[0] || '').toLowerCase() !== 'model') return models;
+
+            for (const cells of rows.slice(1)) {
+                if (cells.length < 3) continue;
+
+                const modelName = cells[0] || '';
+                if (!modelName || modelName.includes('|') || !isValidModelName(modelName)) continue;
+
+                // El replacement puede traer prosa entre paréntesis: quedarnos con el nombre
+                let replacement = (cells[3] || '').trim();
+                const paren = replacement.indexOf('(');
+                if (paren > 0) replacement = replacement.slice(0, paren).trim();
+
+                models.push({
+                    name: modelName,
+                    family: family,
+                    isPreview: previewCtx || modelName.toLowerCase().includes('preview'),
+                    releaseDate: cells[1] || '',
+                    shutdownDate: cells[2] || '',
+                    replacement: replacement
+                });
+            }
+
+            return models;
+        }
+
         // "## Familia models" fija la familia; "### Preview models" marca contexto
         // preview hasta el siguiente heading; el resto de subsecciones no.
+        // Cuerpo de tabla: {% table %} (formato nov 2026) o <table> HTML (dic 2026).
         function parseMarkdownData(md) {
             const models = [];
             const lines = md.split('\n');
@@ -357,6 +410,18 @@
                     }
                     i++; // consumir {% /table %}
                     models.push(...parseMarkdownTable(block, family, previewCtx));
+                    continue;
+                }
+
+                if (/<table[^>]*>/i.test(line)) {
+                    const block = [];
+                    i++;
+                    while (i < lines.length && !/<\/table>/i.test(lines[i])) {
+                        block.push(lines[i]);
+                        i++;
+                    }
+                    i++; // consumir </table>
+                    models.push(...parseHTMLTableBlock(block.join('\n'), family, previewCtx));
                     continue;
                 }
 
@@ -453,7 +518,7 @@
 
         async function fetchData() {
             const promises = FETCH_TARGETS.map(async (target) => {
-                const url = target.direct ? SOURCE_URL : target.url + encodeURIComponent(SOURCE_URL);
+                const url = target.direct ? target.source : target.url + encodeURIComponent(target.source);
                 const resp = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT) });
                 if (!resp.ok) throw new Error(`${target.name}: HTTP ${resp.status}`);
                 const html = await resp.text();
