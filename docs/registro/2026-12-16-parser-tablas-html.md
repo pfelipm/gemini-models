@@ -100,3 +100,27 @@ Sistema operativo de nuevo: **99 modelos, 16 familias**.
   7-15/12 antes del fallo total — el abort-on-zero solo dispara con 0 absoluto
 - **Alerta de cadencia**: aviso si no llega commit de datos en >12h, para
   que la detección no dependa de leer el email de GitHub
+
+## Posdata (mismo día, 15:30): el propio registro rompió el build de Pages
+
+El push de esta carpeta de registro (`62bec2d`, `f1afe74`) hizo fallar el
+**build de GitHub Pages**: Jekyll renderiza `docs/registro/*.md` con
+**Liquid**, y las citas literales de la sintaxis de la fuente — `{% id=... %}`,
+`{% table %}` — se interpretan como tags Liquid desconocidos (`Liquid syntax
+error: Unknown tag 'id'`). Los backticks no protegen: Liquid se parsea antes
+que el markdown.
+
+Que el resto del repo sobreviviera hasta entonces fue casualidad estructural:
+`README.md` no se renderiza (lo gestiona el plugin `jekyll-readme-index`) y los
+regex de `index.html` llevan `{%\s*` — la barra invertida hace que Liquid no
+reconozca la secuencia como tag.
+
+**Fix**: `.nojekyll` en la raíz (`f435a06`). El sitio es un SPA estático que
+nunca usó Jekyll; ahora Pages sirve el contenido tal cual y cualquier
+documento futuro puede citar la sintaxis de la fuente sin riesgo. Verificado:
+build SUCCESS y `index.html` / `data.js` / docs servidos con 200.
+
+Lección: en una plataforma con procesador de plantillas, cualquier
+documentación que cite sintaxis de una fuente externa es contenido hostil
+potencial. Desactiva el procesador si el sitio no lo necesita.
+
