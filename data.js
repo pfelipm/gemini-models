@@ -5,7 +5,7 @@
 // Este archivo vive separado de index.html a propósito: es el objetivo del
 // Action, de modo que el patching de datos nunca toca la lógica del SPA.
 // Script clásico (no módulo) para que el fallback también funcione por file://.
-const DATA_PARSED_AT = '2026-12-28T15:30:17.120Z';
+const DATA_PARSED_AT = '2026-12-29T01:27:39.959Z';
 
 const FALLBACK_MODELS = [
     { name: 'gemini-helium', family: 'Gemini 4 models', isPreview: false, releaseDate: 'December 18, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
@@ -23,7 +23,7 @@ const FALLBACK_MODELS = [
     { name: 'gemini-3.7-flash', family: 'Gemini 3 models', isPreview: false, releaseDate: 'August 13, 2026', shutdownDate: 'N/A', replacement: 'gemini-3.8-flash' },
     { name: 'gemini-3.6-flash', family: 'Gemini 3 models', isPreview: false, releaseDate: 'July 21, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
     { name: 'gemini-3.5-flash-lite', family: 'Gemini 3 models', isPreview: false, releaseDate: 'July 21, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
-    { name: 'gemini-3.5-flash', family: 'Gemini 3 models', isPreview: false, releaseDate: 'May 19, 2026', shutdownDate: 'N/A', replacement: 'gemini-3.6-flash' },
+    { name: 'gemini-3.5-flash', family: 'Gemini 3 models', isPreview: false, releaseDate: 'May 19, 2026', shutdownDate: 'N/A', replacement: 'gemini-3.6-flash gemini-3.5-flash is deprecated and no longer available in Google AI Studio. The endpoint stays active and automatically routes API requests to gemini-3.6-flash. Automatic routing introduces three breaking API changes: * Requests ending with a model turn' },
     { name: 'gemini-3.1-flash-lite', family: 'Gemini 3 models', isPreview: false, releaseDate: 'May 7, 2026', shutdownDate: 'May 7, 2027', replacement: 'gemini-3.5-flash-lite' },
     { name: 'gemini-3.1-flash-tts-preview', family: 'Gemini 3 models', isPreview: true, releaseDate: 'February 26, 2026', shutdownDate: 'January 30, 2027', replacement: 'gemini-3.8-flash-tts or gemini-3.8-flash-lite-tts' },
     { name: 'gemini-3.1-pro-preview', family: 'Gemini 3 models', isPreview: true, releaseDate: 'February 19, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
