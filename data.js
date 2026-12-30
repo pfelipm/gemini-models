@@ -5,7 +5,7 @@
 // Este archivo vive separado de index.html a propósito: es el objetivo del
 // Action, de modo que el patching de datos nunca toca la lógica del SPA.
 // Script clásico (no módulo) para que el fallback también funcione por file://.
-const DATA_PARSED_AT = '2026-12-29T23:02:34.771Z';
+const DATA_PARSED_AT = '2026-12-30T04:51:14.933Z';
 
 const FALLBACK_MODELS = [
     { name: 'gemini-helium', family: 'Gemini 4 models', isPreview: false, releaseDate: 'December 18, 2026', shutdownDate: 'No shutdown date announced', replacement: '' },
